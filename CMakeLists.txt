@@ -1,7 +1,21 @@
-cmake_minimum_required(VERSION 3.15)
+cmake_minimum_required(VERSION 3.14)
 project(terminal3D)
 
 set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED True)
 
+# ソースファイルのリスト
+set(SOURCES
+    src/main.cpp
+    src/TransformationMatrix.cpp
+)
 
+# 実行ファイルの作成
+add_executable(terminal3D ${SOURCES})
 
+# インクルードディレクトリの追加
+target_include_directories(terminal3D PRIVATE ${PROJECT_SOURCE_DIR}/src)
+
+# テストディレクトリ追加
+add_subdirectory(test)
+enable_testing()
