@@ -24,6 +24,8 @@ TransformationMatrix::TransformationMatrix() {
   // 3軸の回転行列をまとめる
   rotationMatrix = rotationMatrixX * rotationMatrixY * rotationMatrixZ;
   translationVector << tx, ty, tz;
+
+  updateMatrix();
 }
 
 void TransformationMatrix::setAngle(float angleX, float angleY, float angleZ) {

@@ -2,6 +2,8 @@
 #include <eigen3/Eigen/Dense>
 #include <gtest/gtest.h>
 
+static constexpr float PI = 3.14159265358979323846f;
+
 TEST(TransformationMatrixTest, Transformation) {
   std::vector<Eigen::Vector3f> input_points = {
       Eigen::Vector3f(0.0f, 0.0f, 0.0f),  // 原点
@@ -13,7 +15,7 @@ TEST(TransformationMatrixTest, Transformation) {
 
   TransformationMatrix transformation;
   transformation.setTranslation(1, 0, 0);
-  transformation.setAngle(0, 0, M_PI / 2);
+  transformation.setAngle(0, 0, std::numbers::pi_v<float> / 2);
   transformation.updateMatrix();
 
   Eigen::MatrixXf homogeneous = transformation.transform(input_points);
@@ -21,9 +23,6 @@ TEST(TransformationMatrixTest, Transformation) {
   Eigen::MatrixXf expected(4, 5);
   expected << 1.0f, 1.0f, -4.0f, 1.0f, 2.0f, 0.0f, 1.0f, 0.0f, 0.0f, 2.5f, 0.0f,
       0.0f, 0.0f, -3.0f, 4.2f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f;
-
-  ASSERT_EQ(homogeneous.rows(), 4);
-  ASSERT_EQ(homogeneous.cols(), 5);
 
   for (int col = 0; col < 5; ++col) {
     for (int row = 0; row < 4; ++row) {

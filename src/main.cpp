@@ -2,6 +2,7 @@
 #include <eigen3/Eigen/Dense>
 #include <eigen3/Eigen/src/Core/Matrix.h>
 #include <iostream>
+#include <numbers>
 #include <vector>
 
 int main() {
@@ -15,7 +16,7 @@ int main() {
   };
 
   TransformationMatrix transformation;
-  transformation.setAngle(0, 0, M_PI / 2);
+  transformation.setAngle(0, 0, std::numbers::pi_v<float> / 2);
   transformation.setTranslation(1, 0, 0);
   transformation.updateMatrix();
   Eigen::MatrixXf homogeneous = transformation.transform(input_points);
