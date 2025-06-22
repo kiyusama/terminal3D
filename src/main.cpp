@@ -1,7 +1,6 @@
 #include "ProjectionMatrix.hpp"
 #include "TransformationMatrix.hpp"
 #include <eigen3/Eigen/Dense>
-#include <gtest/gtest.h>
 #include <iostream>
 #include <vector>
 
