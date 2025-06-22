@@ -2,8 +2,6 @@
 #include <eigen3/Eigen/Dense>
 #include <gtest/gtest.h>
 
-static constexpr float PI = 3.14159265358979323846f;
-
 TEST(TransformationMatrixTest, Transformation) {
   std::vector<Eigen::Vector3f> input_points = {
       Eigen::Vector3f(0.0f, 0.0f, 0.0f),  // 原点

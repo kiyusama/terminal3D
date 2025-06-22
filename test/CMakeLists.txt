@@ -10,17 +10,20 @@ FetchContent_Declare(
 set(gtest_force_shared_crt ON CACHE BOOL "" FORCE)
 FetchContent_MakeAvailable(googletest)
 
-# テスト用バイナリの作成
+#TransformationMatrixのテスト
 add_executable(TransformationMatrixTest
     TransformationMatrixTest.cpp
     ../src/TransformationMatrix.cpp
 )
-
-# include path
 target_include_directories(TransformationMatrixTest PRIVATE ${PROJECT_SOURCE_DIR}/src)
-
-# GTest リンク
 target_link_libraries(TransformationMatrixTest PRIVATE gtest gtest_main)
-
-# CTest 登録
 add_test(NAME TransformationMatrixTest COMMAND TransformationMatrixTest)
+
+#ProjectionMatrixのテスト
+add_executable(ProjectionMatrixTest
+    ProjectionMatrixTest.cpp
+    ../src/ProjectionMatrix.cpp
+)
+target_include_directories(ProjectionMatrixTest PRIVATE ${PROJECT_SOURCE_DIR}/src)
+target_link_libraries(ProjectionMatrixTest PRIVATE gtest gtest_main)
+add_test(NAME ProjectionMatrixTest COMMAND ProjectionMatrixTest)

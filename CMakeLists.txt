@@ -8,6 +8,7 @@ set(CMAKE_CXX_STANDARD_REQUIRED True)
 set(SOURCES
     src/main.cpp
     src/TransformationMatrix.cpp
+    src/ProjectionMatrix.cpp
 )
 
 # 実行ファイルの作成
@@ -18,4 +19,3 @@ target_include_directories(terminal3D PRIVATE ${PROJECT_SOURCE_DIR}/src)
 
 # テストディレクトリ追加
 add_subdirectory(test)
-enable_testing()
