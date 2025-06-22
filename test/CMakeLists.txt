@@ -27,3 +27,12 @@ add_executable(ProjectionMatrixTest
 target_include_directories(ProjectionMatrixTest PRIVATE ${PROJECT_SOURCE_DIR}/src)
 target_link_libraries(ProjectionMatrixTest PRIVATE gtest gtest_main)
 add_test(NAME ProjectionMatrixTest COMMAND ProjectionMatrixTest)
+
+#HomogeneousMatrixのテスト
+add_executable(HomogeneousMatrixTest
+    HomogeneousMatrixTest.cpp
+    ../src/HomogeneousMatrix.cpp
+)
+target_include_directories(HomogeneousMatrixTest PRIVATE ${PROJECT_SOURCE_DIR}/src)
+target_link_libraries(HomogeneousMatrixTest PRIVATE gtest gtest_main)
+add_test(NAME HomogeneousMatrixTest COMMAND HomogeneousMatrixTest)

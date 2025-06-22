@@ -63,26 +63,8 @@ void TransformationMatrix::updateMatrix() {
   transformationMatrix.block<3, 1>(0, 3) = translationVector;
 }
 
-// ワールド座標系のリストを同時座標系の行列に変換
-Eigen::MatrixXf
-TransformationMatrix::toHomogeneous(std::vector<Eigen::Vector3f> pointList) {
-  size_t listSize = pointList.size();
-  Eigen::MatrixXf homogeneous(4, listSize);
-
-  for (int i = 0; i < listSize; i++) {
-    homogeneous.col(i) << pointList[i].x(), pointList[i].y(), pointList[i].z(),
-        1.0f;
-  }
-
-  return homogeneous;
-}
-
 // ワールド座標系の点群リストをユークリッド変換
-Eigen::MatrixXf
-TransformationMatrix::transform(std::vector<Eigen::Vector3f> pointList) {
-  // 同次座標行列へ変換
-  Eigen::MatrixXf homoMat = toHomogeneous(pointList);
-
+Eigen::MatrixXf TransformationMatrix::transform(Eigen::MatrixXf homoMat) {
   // ユークリッド変換
   Eigen::MatrixXf transformedHomo = transformationMatrix * homoMat;
 
