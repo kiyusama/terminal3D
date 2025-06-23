@@ -10,6 +10,7 @@ set(SOURCES
     src/TransformationMatrix.cpp
     src/ProjectionMatrix.cpp
     src/HomogeneousMatrix.cpp
+    src/ViewTransformation.cpp
 )
 
 # 実行ファイルの作成

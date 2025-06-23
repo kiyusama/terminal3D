@@ -36,3 +36,12 @@ add_executable(HomogeneousMatrixTest
 target_include_directories(HomogeneousMatrixTest PRIVATE ${PROJECT_SOURCE_DIR}/src)
 target_link_libraries(HomogeneousMatrixTest PRIVATE gtest gtest_main)
 add_test(NAME HomogeneousMatrixTest COMMAND HomogeneousMatrixTest)
+
+#ViewTransformationのテスト
+add_executable(ViewTransformationTest
+    ViewTransformationTest.cpp
+    ../src/ViewTransformation.cpp
+)
+target_include_directories(ViewTransformationTest PRIVATE ${PROJECT_SOURCE_DIR}/src)
+target_link_libraries(ViewTransformationTest PRIVATE gtest gtest_main)
+add_test(NAME ViewTransformationTest COMMAND ViewTransformationTest)
