@@ -45,3 +45,12 @@ add_executable(ViewTransformationTest
 target_include_directories(ViewTransformationTest PRIVATE ${PROJECT_SOURCE_DIR}/src)
 target_link_libraries(ViewTransformationTest PRIVATE gtest gtest_main)
 add_test(NAME ViewTransformationTest COMMAND ViewTransformationTest)
+
+#ViewportConverterのテスト
+add_executable(ViewportConverterTest
+    ViewportConverterTest.cpp
+    ../src/ViewportConverter.cpp
+)
+target_include_directories(ViewportConverterTest PRIVATE ${PROJECT_SOURCE_DIR}/src)
+target_link_libraries(ViewportConverterTest PRIVATE gtest gtest_main)
+add_test(NAME ViewportConverterTest COMMAND ViewportConverterTest)

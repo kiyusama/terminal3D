@@ -1,7 +1,6 @@
 
 #include "ViewTransformation.hpp"
 #include <eigen3/Eigen/Dense>
-#include <eigen3/Eigen/src/Core/Matrix.h>
 #include <gtest/gtest.h>
 
 TEST(ViewTransformationTest, ViewTransformation) {

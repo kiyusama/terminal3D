@@ -2,8 +2,8 @@
 #include <eigen3/Eigen/Dense>
 
 ViewportConverter::ViewportConverter(int sWidth, int sHeight) {
-  float halfW = (float)sWidth / 2;
-  float halfH = (float)sHeight / 2;
+  halfW = (float)sWidth / 2;
+  halfH = (float)sHeight / 2;
 }
 
 Eigen::Matrix3Xf ViewportConverter::toNDC(Eigen::Matrix4Xf projectionMat) {
