@@ -10,7 +10,7 @@ public:
   Eigen::Matrix3Xf toViewport(Eigen::Matrix4Xf projectionMat);
 
 private:
-  int sWidth, sHeight; // 画面サイズ
+  float halfW, halfH; // 画面サイズ
   // NDC変換
   Eigen::Matrix3Xf toNDC(Eigen::Matrix4Xf ndcVec);
 };
