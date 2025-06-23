@@ -3,10 +3,10 @@
 #include <vector>
 
 // ワールド座標系のリストを同時座標系の行列に変換
-Eigen::MatrixXf
+Eigen::Matrix4Xf
 HomogeneousMatrix::toHomogeneous(std::vector<Eigen::Vector3f> pointList) {
   size_t listSize = pointList.size();
-  Eigen::MatrixXf homogeneous(4, listSize);
+  Eigen::Matrix4Xf homogeneous(4, listSize);
 
   for (int i = 0; i < listSize; i++) {
     homogeneous.col(i) << pointList[i].x(), pointList[i].y(), pointList[i].z(),

@@ -10,7 +10,7 @@ public:
   void setTranslation(float tx, float ty, float tz);
   void updateMatrix();
   // ワールド座標系の点群リストをユークリッド変換
-  Eigen::MatrixXf transform(Eigen::MatrixXf homoMat);
+  Eigen::Matrix4Xf transform(Eigen::MatrixXf homoMat);
 
 private:
   Eigen::Matrix4f transformationMatrix; // 同次座標変換行列

@@ -15,14 +15,14 @@ int main() {
       Eigen::Vector3f(2.5f, -1.0f, 4.2f)  // 一般的な点
   };
 
-  Eigen::MatrixXf homoMat = HomogeneousMatrix::toHomogeneous(input_points);
+  Eigen::Matrix4Xf homoMat = HomogeneousMatrix::toHomogeneous(input_points);
 
   TransformationMatrix transformation;
-  Eigen::MatrixXf transformedHomoMat = transformation.transform(homoMat);
+  Eigen::Matrix4Xf transformedHomoMat = transformation.transform(homoMat);
 
   ProjectionMatrix projection(100, 30);
 
-  Eigen::MatrixXf projectionMat = projection.projection(transformedHomoMat);
+  Eigen::Matrix4Xf projectionMat = projection.projection(transformedHomoMat);
   std::cout << homoMat << std::endl;
   std::cout << transformedHomoMat << std::endl;
   std::cout << projectionMat << std::endl;

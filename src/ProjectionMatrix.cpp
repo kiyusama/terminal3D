@@ -8,6 +8,6 @@ ProjectionMatrix::ProjectionMatrix(int sWidth, int sHeight) {
       -1, 0;
 }
 
-Eigen::MatrixXf ProjectionMatrix::projection(Eigen::MatrixXf inputHomo) {
+Eigen::Matrix4Xf ProjectionMatrix::projection(Eigen::Matrix4Xf inputHomo) {
   return projectionMatrix * inputHomo;
 }

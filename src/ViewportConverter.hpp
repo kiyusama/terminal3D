@@ -2,18 +2,17 @@
 #define VIEWPORTCONVERTER_HPP
 
 #include <eigen3/Eigen/Dense>
-#include <eigen3/Eigen/src/Core/Matrix.h>
 
 class ViewportConverter {
 public:
   ViewportConverter(int sWidth, int sHeight);
   // Viewport変換
-  Eigen::MatrixXf toViewport(Eigen::MatrixXf projectionMat);
+  Eigen::Matrix3Xf toViewport(Eigen::Matrix4Xf projectionMat);
 
 private:
   int sWidth, sHeight; // 画面サイズ
   // NDC変換
-  Eigen::MatrixXf toNDC(Eigen::MatrixXf projectionMat);
+  Eigen::Matrix3Xf toNDC(Eigen::Matrix4Xf ndcVec);
 };
 
 #endif

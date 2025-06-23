@@ -6,6 +6,12 @@ ViewportConverter::ViewportConverter(int sWidth, int sHeight) {
   this->sHeight = sHeight;
 }
 
-Eigen::MatrixXf ViewportConverter::toNDC(Eigen::MatrixXf projectionMat) {}
+Eigen::Matrix3Xf ViewportConverter::toNDC(Eigen::Matrix4Xf projectionMat) {
+  Eigen::Matrix3Xf ndcVec;
 
-Eigen::MatrixXf ViewportConverter::toViewport(Eigen::MatrixXf projectionMat) {}
+  return ndcVec;
+}
+
+Eigen::Matrix3Xf ViewportConverter::toViewport(Eigen::Matrix4Xf projectionMat) {
+  Eigen::Matrix3Xf ndcVec = toNDC(projectionMat);
+}

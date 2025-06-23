@@ -13,9 +13,9 @@ TEST(HomogeneousMatrixTest, Homogeneous) {
       Eigen::Vector3f(2.5f, -1.0f, 4.2f)  // 一般的な点
   };
 
-  Eigen::MatrixXf homoMat = HomogeneousMatrix::toHomogeneous(input_points);
+  Eigen::Matrix4Xf homoMat = HomogeneousMatrix::toHomogeneous(input_points);
 
-  Eigen::MatrixXf expected(4, 5);
+  Eigen::Matrix4Xf expected(4, 5);
   expected << 0, 1, 0, 0, 2.5, 0, 0, 5, 0, -1, 0, 0, 0, -3, 4.2, 1, 1, 1, 1, 1;
 
   for (int col = 0; col < 5; ++col) {

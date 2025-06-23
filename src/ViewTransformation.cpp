@@ -18,7 +18,7 @@ ViewTransformation::ViewTransformation(Eigen::Vector3f camLocation,
       1.0f;
 }
 
-Eigen::MatrixXf
-ViewTransformation::toCameraLocation(Eigen::MatrixXf homogeneous) {
+Eigen::Matrix4Xf
+ViewTransformation::toCameraLocation(Eigen::Matrix4Xf homogeneous) {
   return ViewMatrix * homogeneous;
 }

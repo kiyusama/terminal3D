@@ -8,7 +8,7 @@
 class ProjectionMatrix {
 public:
   ProjectionMatrix(int sWidth, int sHeight);
-  Eigen::MatrixXf projection(Eigen::MatrixXf);
+  Eigen::Matrix4Xf projection(Eigen::Matrix4Xf);
 
 private:
   static constexpr float FAR = 200.0f; // farクリップ面の位置

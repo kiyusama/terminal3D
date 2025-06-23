@@ -2,12 +2,11 @@
 #define VIEWTRANSFORMATION_HPP
 
 #include <eigen3/Eigen/Dense>
-#include <eigen3/Eigen/src/Core/Matrix.h>
 
 class ViewTransformation {
 public:
   ViewTransformation(Eigen::Vector3f camLocation, Eigen::Vector3f focusPoint);
-  Eigen::MatrixXf toCameraLocation(Eigen::MatrixXf homogeneous);
+  Eigen::Matrix4Xf toCameraLocation(Eigen::Matrix4Xf homogeneous);
 
 private:
   Eigen::Vector3f camLocation; // カメラの位置
