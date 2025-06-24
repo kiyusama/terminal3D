@@ -15,6 +15,10 @@ int main() {
       Eigen::Vector3f(0.0f, 0.0f, -3.0f), // Z軸上の点
       Eigen::Vector3f(2.5f, -1.0f, -5.0f) // 一般的な点
   };
+
+  int sWidth = 100;
+  int sHeight = 30;
+
   Eigen::Vector3f camLocation(0.0f, 0.0f, 5.0f);
   Eigen::Vector3f focusPoint(0.0f, 0.0f, 0.0f);
 
