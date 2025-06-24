@@ -12,6 +12,7 @@ set(SOURCES
     src/HomogeneousMatrix.cpp
     src/ViewTransformation.cpp
     src/ViewportConverter.cpp
+    src/ProjectionFacade.cpp
 )
 
 # 実行ファイルの作成

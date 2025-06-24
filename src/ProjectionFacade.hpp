@@ -11,14 +11,11 @@
 
 class ProjectionFacade {
 public:
-  ProjectionMatrix(TransformationMatrix transformation,
-                   ViewTransformation viewTransformation,
-                   ProjectionMatrix projection, ViewportConverter viewport,
-                   int sWidth, int sHeight, Eigen::Vector3f cameraLocation,
+  ProjectionFacade(int sWidth, int sHeight, Eigen::Vector3f cameraLocation,
                    Eigen::Vector3f focusPoint);
 
   // ワールド座標オブジェクトをスクリーン座標へ変換する一連の処理
-  Eigen::Matrix3Xf to2D(Eigen::Matrix4f homoMat, float angleX, float angleY,
+  Eigen::Matrix3Xf to2D(Eigen::Matrix4Xf homoMat, float angleX, float angleY,
                         float angleZ, float tx, float ty, float tz);
 
 private:
@@ -26,9 +23,6 @@ private:
   ViewTransformation viewTransformation;
   ProjectionMatrix projection;
   ViewportConverter viewport;
-  int sWidth, sHeight;
-  Eigen::Vector3f cameraLocation;
-  Eigen::Vector3f focusPoint;
 };
 
 #endif

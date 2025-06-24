@@ -5,24 +5,27 @@
 #include "ViewportConverter.hpp"
 #include <eigen3/Eigen/Dense>
 #include <eigen3/Eigen/src/Core/Matrix.h>
-#include <vector>
 
-ProjectionFacade::ProjectionMatrix(TransformationMatrix transformation,
-                                   ViewTransformation viewTransformation,
-                                   ProjectionMatrix projection,
-                                   ViewportConverter viewport, int sWidth,
-                                   int sHeight, Eigen::Vector3f cameraLocation,
-                                   Eigen::Vector3f focusPoint) {
+ProjectionFacade::ProjectionFacade(int sWidth, int sHeight,
+                                   Eigen::Vector3f cameraLocation,
+                                   Eigen::Vector3f focusPoint)
 
-  this->transformation = transformation;
-  this->viewTransformation = viewTransformation;
-  this->projection = projection;
-  this->viewport = viewport;
-  this->sWidth = sWidth;
-  this->sHeight = sHeight;
-  this->cameraLocation = cameraLocation;
-  this->focusPoint = focusPoint;
+    : transformation(), viewTransformation(cameraLocation, focusPoint),
+      projection(sWidth, sHeight), viewport(sWidth, sHeight) {}
+
+Eigen::Matrix3Xf ProjectionFacade::to2D(Eigen::Matrix4Xf homoMat, float angleX,
+                                        float angleY, float angleZ, float tx,
+                                        float ty, float tz) {
+
+  transformation.setAngle(0.0f, 0.0f, 0.0f);
+  transformation.setTranslation(1.0f, 0.0f, 0.0f);
+  transformation.updateMatrix();
+
+  Eigen::Matrix4Xf transformedHomoMat = transformation.transform(homoMat);
+  Eigen::Matrix4Xf viewtransMat =
+      viewTransformation.toCameraLocation(transformedHomoMat);
+  Eigen::Matrix4Xf projectionMat = projection.projection(viewtransMat);
+  Eigen::Matrix3Xf viewportMat = viewport.toViewport(projectionMat);
+
+  return viewportMat;
 }
-
-ProjectionFacade::to2D(Eigen::Matrix4Xf homoMat, float angleX, float angleY,
-                       float angleZ, float tx, float ty, float tz) {}

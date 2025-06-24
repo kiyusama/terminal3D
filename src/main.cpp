@@ -1,4 +1,5 @@
 #include "HomogeneousMatrix.hpp"
+#include "ProjectionFacade.hpp"
 #include "ProjectionMatrix.hpp"
 #include "TransformationMatrix.hpp"
 #include "ViewTransformation.hpp"
@@ -24,30 +25,18 @@ int main() {
 
   Eigen::Matrix4Xf homoMat = HomogeneousMatrix::toHomogeneous(input_points);
 
-  TransformationMatrix transformation;
-  transformation.setAngle(0.0f, 0.0f, 0.0f);
-  transformation.setTranslation(1.0f, 0.0f, 0.0f);
-  transformation.updateMatrix();
-  Eigen::Matrix4Xf transformedHomoMat = transformation.transform(homoMat);
+  ProjectionFacade projectionFacade(sWidth, sHeight, camLocation, focusPoint);
 
-  ViewTransformation viewtrans(camLocation, focusPoint);
-  Eigen::Matrix4Xf viewtransMat =
-      viewtrans.toCameraLocation(transformedHomoMat);
+  float angleX = 0.0f;
+  float angleY = 0.0f;
+  float angleZ = 0.0f;
+  float tx = 0.0f;
+  float ty = 0.0f;
+  float tz = 0.0f;
 
-  ProjectionMatrix projection(100, 30);
-  Eigen::Matrix4Xf projectionMat = projection.projection(viewtransMat);
+  Eigen::Matrix3Xf viewportMat =
+      projectionFacade.to2D(homoMat, angleX, angleY, angleZ, tx, ty, tz);
 
-  ViewportConverter viewport(100, 30);
-  Eigen::Matrix3Xf viewportMat = viewport.toViewport(projectionMat);
-
-  std::cout << "homoMat" << std::endl;
-  std::cout << homoMat << std::endl;
-  std::cout << "transformedHomoMat" << std::endl;
-  std::cout << transformedHomoMat << std::endl;
-  std::cout << "viewtransMat" << std::endl;
-  std::cout << viewtransMat << std::endl;
-  std::cout << "projectionMat" << std::endl;
-  std::cout << projectionMat << std::endl;
   std::cout << "viewportMat" << std::endl;
   std::cout << viewportMat << std::endl;
 }
