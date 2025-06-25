@@ -7,7 +7,7 @@
 #include <vector>
 
 int main() {
-  std::vector<Eigen::Vector3f> input_points = {
+  std::vector<Eigen::Vector3f> inputPoints = {
       Eigen::Vector3f(0.0f, 0.0f, 0.0f),  // 原点
       Eigen::Vector3f(-2.0f, 0.0f, 0.0f), // X軸上の点
       Eigen::Vector3f(0.0f, 5.0f, -7.0f), // Y軸上の点

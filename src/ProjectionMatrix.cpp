@@ -1,5 +1,3 @@
-
-
 #include "ProjectionMatrix.hpp"
 
 ProjectionMatrix::ProjectionMatrix(int sWidth, int sHeight) {
