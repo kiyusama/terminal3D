@@ -1,18 +1,16 @@
 #include "HomogeneousMatrix.hpp"
 #include "ProjectionFacade.hpp"
-#include "ProjectionMatrix.hpp"
-#include "TransformationMatrix.hpp"
-#include "ViewTransformation.hpp"
-#include "ViewportConverter.hpp"
+#include "ScreenViewer.hpp"
 #include <eigen3/Eigen/Dense>
 #include <iostream>
+#include <string>
 #include <vector>
 
 int main() {
   std::vector<Eigen::Vector3f> input_points = {
       Eigen::Vector3f(0.0f, 0.0f, 0.0f),  // 原点
-      Eigen::Vector3f(1.0f, 0.0f, 0.0f),  // X軸上の点
-      Eigen::Vector3f(0.0f, 5.0f, 0.0f),  // Y軸上の点
+      Eigen::Vector3f(-2.0f, 0.0f, 0.0f), // X軸上の点
+      Eigen::Vector3f(0.0f, 5.0f, -7.0f), // Y軸上の点
       Eigen::Vector3f(0.0f, 0.0f, -3.0f), // Z軸上の点
       Eigen::Vector3f(2.5f, -1.0f, -5.0f) // 一般的な点
   };
@@ -25,7 +23,10 @@ int main() {
 
   Eigen::Matrix4Xf homoMat = HomogeneousMatrix::toHomogeneous(input_points);
 
+  std::string screenImg;
+
   ProjectionFacade projectionFacade(sWidth, sHeight, camLocation, focusPoint);
+  ScreenViewer screenViewer(sWidth, sHeight);
 
   float angleX = 0.0f;
   float angleY = 0.0f;
@@ -37,6 +38,10 @@ int main() {
   Eigen::Matrix3Xf viewportMat =
       projectionFacade.to2D(homoMat, angleX, angleY, angleZ, tx, ty, tz);
 
+  screenImg = screenViewer.toScreenImg(viewportMat);
+
   std::cout << "viewportMat" << std::endl;
   std::cout << viewportMat << std::endl;
+
+  std::cout << screenImg << std::endl;
 }

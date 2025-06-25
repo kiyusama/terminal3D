@@ -8,7 +8,7 @@ HomogeneousMatrix::toHomogeneous(std::vector<Eigen::Vector3f> pointList) {
   size_t listSize = pointList.size();
   Eigen::Matrix4Xf homogeneous(4, listSize);
 
-  for (int i = 0; i < listSize; i++) {
+  for (int i = 0; i < listSize; ++i) {
     homogeneous.col(i) << pointList[i].x(), pointList[i].y(), pointList[i].z(),
         1.0f;
   }
