@@ -14,6 +14,7 @@ set(SOURCES
     src/ViewportConverter.cpp
     src/ProjectionFacade.cpp
     src/ScreenViewer.cpp
+    src/Line.cpp
 )
 
 # 実行ファイルの作成
