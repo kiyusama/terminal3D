@@ -7,15 +7,16 @@
 #include <eigen3/Eigen/src/Core/Matrix.h>
 
 ProjectionFacade::ProjectionFacade(int sWidth, int sHeight,
-                                   Eigen::Vector3f cameraLocation,
-                                   Eigen::Vector3f focusPoint)
+                                   const Eigen::Vector3f &cameraLocation,
+                                   const Eigen::Vector3f &focusPoint)
 
     : transformation(), viewTransformation(cameraLocation, focusPoint),
       projection(sWidth, sHeight), viewport(sWidth, sHeight) {}
 
-Eigen::Matrix3Xf ProjectionFacade::to2D(Eigen::Matrix4Xf homoMat, float angleX,
-                                        float angleY, float angleZ, float tx,
-                                        float ty, float tz) {
+Eigen::Matrix3Xf ProjectionFacade::to2D(const Eigen::Matrix4Xf &homoMat,
+                                        float angleX, float angleY,
+                                        float angleZ, float tx, float ty,
+                                        float tz) {
 
   transformation.setAngle(0.0f, 0.0f, 0.0f);
   transformation.setTranslation(1.0f, 0.0f, 0.0f);

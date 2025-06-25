@@ -64,7 +64,8 @@ void TransformationMatrix::updateMatrix() {
 }
 
 // ワールド座標系の点群リストをユークリッド変換
-Eigen::Matrix4Xf TransformationMatrix::transform(Eigen::MatrixXf homoMat) {
+Eigen::Matrix4Xf
+TransformationMatrix::transform(const Eigen::MatrixXf &homoMat) {
   // ユークリッド変換
   Eigen::Matrix4Xf transformedHomo = transformationMatrix * homoMat;
 

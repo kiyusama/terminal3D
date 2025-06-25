@@ -18,7 +18,7 @@ int main() {
   int sWidth = 100;
   int sHeight = 30;
 
-  Eigen::Vector3f camLocation(0.0f, 0.0f, 5.0f);
+  Eigen::Vector3f camLocation(0.0f, 0.0f, 20.0f);
   Eigen::Vector3f focusPoint(0.0f, 0.0f, 0.0f);
 
   Eigen::Matrix4Xf homoMat = HomogeneousMatrix::toHomogeneous(input_points);
@@ -39,9 +39,6 @@ int main() {
       projectionFacade.to2D(homoMat, angleX, angleY, angleZ, tx, ty, tz);
 
   screenImg = screenViewer.toScreenImg(viewportMat);
-
-  std::cout << "viewportMat" << std::endl;
-  std::cout << viewportMat << std::endl;
 
   std::cout << screenImg << std::endl;
 }

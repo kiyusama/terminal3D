@@ -6,7 +6,8 @@
 
 class HomogeneousMatrix {
 public:
-  static Eigen::Matrix4Xf toHomogeneous(std::vector<Eigen::Vector3f> pointList);
+  static Eigen::Matrix4Xf
+  toHomogeneous(const std::vector<Eigen::Vector3f> &pointList);
 
 private:
 };

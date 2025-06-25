@@ -6,13 +6,15 @@ ViewportConverter::ViewportConverter(int sWidth, int sHeight) {
   halfH = (float)sHeight / 2;
 }
 
-Eigen::Matrix3Xf ViewportConverter::toNDC(Eigen::Matrix4Xf projectionMat) {
+Eigen::Matrix3Xf
+ViewportConverter::toNDC(const Eigen::Matrix4Xf &projectionMat) {
   // 上３行を取り出し,各要素を4行目で除算
   return projectionMat.topRows(3).array().rowwise() /
          projectionMat.row(3).array();
 }
 
-Eigen::Matrix3Xf ViewportConverter::toViewport(Eigen::Matrix4Xf projectionMat) {
+Eigen::Matrix3Xf
+ViewportConverter::toViewport(const Eigen::Matrix4Xf &projectionMat) {
   Eigen::Matrix3Xf ndcVec = toNDC(projectionMat);
 
   Eigen::Matrix3Xf viewportMat(3, ndcVec.cols());

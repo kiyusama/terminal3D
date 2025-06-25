@@ -4,20 +4,23 @@
 ScreenViewer::ScreenViewer(int sWidth, int sHeight)
     : sWidth(sWidth), sHeight(sHeight),
       //' 'で初期化
-      screenImg(sWidth * sHeight, '~') {
+      // 改行文字用に余分に確保
+      screenImg((sWidth + 1) * sHeight, '~') {
   setupImg();
 }
 
+// 画面右端で改行
 void ScreenViewer::setupImg() {
-  for (int i = sHeight; i >= 0; --i) {
-    screenImg[sWidth * i] = '\n';
+  for (int i = 1; i <= sHeight; ++i) {
+    screenImg[(sWidth + 1) * i - 1] = '\n';
   }
 }
 
-std::string ScreenViewer::toScreenImg(Eigen::Matrix3Xf viewportMat) {
+std::string ScreenViewer::toScreenImg(const Eigen::Matrix3Xf &viewportMat) {
   int index;
   for (int i = 0; i < viewportMat.cols(); ++i) {
-    index = (int)viewportMat(0, i) + (int)viewportMat(1, i) * sWidth;
+    // 改行文字分空ける必要あり
+    index = (int)viewportMat(0, i) + (int)viewportMat(1, i) * (sWidth + 1);
 
     screenImg[index] = '@';
   }

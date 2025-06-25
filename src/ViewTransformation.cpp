@@ -1,8 +1,8 @@
 #include "ViewTransformation.hpp"
 #include <eigen3/Eigen/Dense>
 
-ViewTransformation::ViewTransformation(Eigen::Vector3f camLocation,
-                                       Eigen::Vector3f focusPoint) {
+ViewTransformation::ViewTransformation(const Eigen::Vector3f &camLocation,
+                                       const Eigen::Vector3f &focusPoint) {
   this->camLocation = camLocation;
   this->focusPoint = focusPoint;
 
@@ -19,6 +19,6 @@ ViewTransformation::ViewTransformation(Eigen::Vector3f camLocation,
 }
 
 Eigen::Matrix4Xf
-ViewTransformation::toCameraLocation(Eigen::Matrix4Xf homogeneous) {
+ViewTransformation::toCameraLocation(const Eigen::Matrix4Xf &homogeneous) {
   return ViewMatrix * homogeneous;
 }
