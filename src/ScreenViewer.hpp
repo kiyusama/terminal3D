@@ -8,11 +8,11 @@ class ScreenViewer {
 public:
   ScreenViewer(int sWidth, int sHeight);
   std::string toScreenImg(const Eigen::Matrix3Xf &viewportMat);
+  void setupImg();
 
 private:
   int sWidth, sHeight;
   std::string screenImg;
-  void setupImg();
 };
 
 #endif

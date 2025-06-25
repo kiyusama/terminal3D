@@ -11,12 +11,18 @@ ScreenViewer::ScreenViewer(int sWidth, int sHeight)
 
 // 画面右端で改行
 void ScreenViewer::setupImg() {
+  // テスト用
+  for (char &c : screenImg) {
+    c = '~';
+  }
+
   for (int i = 1; i <= sHeight; ++i) {
     screenImg[(sWidth + 1) * i - 1] = '\n';
   }
 }
 
 std::string ScreenViewer::toScreenImg(const Eigen::Matrix3Xf &viewportMat) {
+
   int index;
   for (int i = 0; i < viewportMat.cols(); ++i) {
     // 改行文字分空ける必要あり

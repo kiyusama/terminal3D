@@ -2,10 +2,12 @@
 #include "Line.hpp"
 #include "ProjectionFacade.hpp"
 #include "ScreenViewer.hpp"
+#include <chrono>
 #include <eigen3/Eigen/Dense>
 #include <eigen3/Eigen/src/Core/Matrix.h>
 #include <iostream>
 #include <string>
+#include <thread>
 #include <vector>
 
 int main() {
@@ -40,11 +42,21 @@ int main() {
   float ty = 0.0f;
   float tz = 0.0f;
 
-  Eigen::Matrix3Xf viewportMat =
-      projectionFacade.to2D(homoMat, angleX, angleY, angleZ, tx, ty, tz);
+  while (true) {
 
-  screenImg = screenViewer.toScreenImg(viewportMat);
+    Eigen::Matrix3Xf viewportMat =
+        projectionFacade.to2D(homoMat, angleX, angleY, angleZ, tx, ty, tz);
 
-  std::cout << homoMat << std::endl;
-  std::cout << screenImg << std::endl;
+    screenViewer.setupImg();
+    screenImg = screenViewer.toScreenImg(viewportMat);
+
+    std::cout << screenImg << std::endl;
+    std::cout << "\x1b[H{}" << std::endl;
+
+    angleX += 0.01f;
+    angleY += 0.02f;
+    angleZ += 0.03f;
+
+    std::this_thread::sleep_for(std::chrono::milliseconds(10));
+  }
 }
