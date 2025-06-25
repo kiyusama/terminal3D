@@ -18,8 +18,8 @@ Eigen::Matrix3Xf ProjectionFacade::to2D(const Eigen::Matrix4Xf &homoMat,
                                         float angleZ, float tx, float ty,
                                         float tz) {
 
-  transformation.setAngle(0.0f, 0.0f, 0.0f);
-  transformation.setTranslation(1.0f, 0.0f, 0.0f);
+  transformation.setAngle(angleX, angleY, angleZ);
+  transformation.setTranslation(tx, ty, tz);
   transformation.updateMatrix();
 
   Eigen::Matrix4Xf transformedHomoMat = transformation.transform(homoMat);
