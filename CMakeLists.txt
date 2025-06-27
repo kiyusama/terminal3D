@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.14)
+cmake_minimum_required(VERSION 3.25)
 project(terminal3D)
 
 set(CMAKE_CXX_STANDARD 26)
@@ -17,6 +17,7 @@ set(SOURCES
     src/matrices/ScreenViewer.cpp
     src/objects/Line.cpp
     src/objects/LineFactory.cpp
+    src/objects/ObjectFacade.cpp
 )
 
 # 実行ファイルの作成
