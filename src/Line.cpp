@@ -2,7 +2,7 @@
 #include <eigen3/Eigen/Dense>
 #include <vector>
 
-std::vector<Eigen::Vector3f> Line::setupObject() {
+std::vector<Eigen::Vector3f> Line::setupObject() const {
   float length = 10.0f;
   std::vector<Eigen::Vector3f> line;
   for (float i = -length; i <= length; ++i) {

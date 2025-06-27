@@ -5,7 +5,7 @@
 
 class Line : public Object {
 public:
-  std::vector<Eigen::Vector3f> setupObject() override;
+  std::vector<Eigen::Vector3f> setupObject() const override;
 
 private:
 };

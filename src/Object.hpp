@@ -6,7 +6,8 @@
 
 class Object {
 public:
-  virtual std::vector<Eigen::Vector3f> setupObject() = 0;
+  virtual std::vector<Eigen::Vector3f> setupObject() const = 0;
+  virtual ~Object() = default;
 
 private:
 };

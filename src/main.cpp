@@ -1,26 +1,24 @@
 #include "HomogeneousMatrix.hpp"
-#include "Line.hpp"
+#include "LineFactory.hpp"
+#include "ObjectFactory.hpp"
 #include "ProjectionFacade.hpp"
 #include "ScreenViewer.hpp"
 #include <chrono>
 #include <eigen3/Eigen/Dense>
 #include <eigen3/Eigen/src/Core/Matrix.h>
 #include <iostream>
+#include <memory>
 #include <string>
 #include <thread>
 #include <vector>
 
 int main() {
-  //  std::vector<Eigen::Vector3f> inputPoints = {
-  //      Eigen::Vector3f(0.0f, 0.0f, 0.0f),  // 原点
-  //      Eigen::Vector3f(-2.0f, 0.0f, 0.0f), // X軸上の点
-  //      Eigen::Vector3f(0.0f, 5.0f, -7.0f), // Y軸上の点
-  //      Eigen::Vector3f(0.0f, 0.0f, -3.0f), // Z軸上の点
-  //      Eigen::Vector3f(2.5f, -1.0f, -5.0f) // 一般的な点
-  //  };
 
-  Line lineObj;
-  std::vector<Eigen::Vector3f> inputPoints = lineObj.setupObject();
+  std::unique_ptr<ObjectFactory> factory;
+  factory = std::make_unique<LineFactory>();
+  std::unique_ptr<Object> object = factory->create();
+
+  std::vector<Eigen::Vector3f> inputPoints = object->setupObject();
 
   int sWidth = 100;
   int sHeight = 30;
