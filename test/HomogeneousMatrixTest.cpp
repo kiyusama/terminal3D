@@ -1,5 +1,5 @@
 
-#include "HomogeneousMatrix.hpp"
+#include "matrices/HomogeneousMatrix.hpp"
 #include <eigen3/Eigen/Dense>
 #include <gtest/gtest.h>
 

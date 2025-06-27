@@ -1,4 +1,4 @@
-#include "TransformationMatrix.hpp"
+#include "matrices/TransformationMatrix.hpp"
 #include <eigen3/Eigen/Dense>
 #include <gtest/gtest.h>
 

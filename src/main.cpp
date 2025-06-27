@@ -1,11 +1,10 @@
-#include "HomogeneousMatrix.hpp"
-#include "LineFactory.hpp"
-#include "ObjectFactory.hpp"
-#include "ProjectionFacade.hpp"
-#include "ScreenViewer.hpp"
+#include "matrices/HomogeneousMatrix.hpp"
+#include "matrices/ProjectionFacade.hpp"
+#include "matrices/ScreenViewer.hpp"
+#include "objects/LineFactory.hpp"
+#include "objects/ObjectFactory.hpp"
 #include <chrono>
 #include <eigen3/Eigen/Dense>
-#include <eigen3/Eigen/src/Core/Matrix.h>
 #include <iostream>
 #include <memory>
 #include <string>

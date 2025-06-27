@@ -8,15 +8,15 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 # ソースファイルのリスト
 set(SOURCES
     src/main.cpp
-    src/TransformationMatrix.cpp
-    src/ProjectionMatrix.cpp
-    src/HomogeneousMatrix.cpp
-    src/ViewTransformation.cpp
-    src/ViewportConverter.cpp
-    src/ProjectionFacade.cpp
-    src/ScreenViewer.cpp
-    src/Line.cpp
-    src/LineFactory.cpp
+    src/matrices/TransformationMatrix.cpp
+    src/matrices/ProjectionMatrix.cpp
+    src/matrices/HomogeneousMatrix.cpp
+    src/matrices/ViewTransformation.cpp
+    src/matrices/ViewportConverter.cpp
+    src/matrices/ProjectionFacade.cpp
+    src/matrices/ScreenViewer.cpp
+    src/objects/Line.cpp
+    src/objects/LineFactory.cpp
 )
 
 # 実行ファイルの作成
