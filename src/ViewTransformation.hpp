@@ -7,7 +7,7 @@ class ViewTransformation {
 public:
   ViewTransformation(const Eigen::Vector3f &camLocation,
                      const Eigen::Vector3f &focusPoint);
-  Eigen::Matrix4Xf toCameraLocation(const Eigen::Matrix4Xf &homogeneous);
+  Eigen::Matrix4Xf toCameraLocation(const Eigen::Matrix4Xf &homogeneous) const;
 
 private:
   Eigen::Vector3f camLocation; // カメラの位置

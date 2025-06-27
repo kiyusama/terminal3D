@@ -7,6 +7,6 @@ ProjectionMatrix::ProjectionMatrix(int sWidth, int sHeight) {
 }
 
 Eigen::Matrix4Xf
-ProjectionMatrix::projection(const Eigen::Matrix4Xf &inputHomo) {
+ProjectionMatrix::projection(const Eigen::Matrix4Xf &inputHomo) const {
   return projectionMatrix * inputHomo;
 }

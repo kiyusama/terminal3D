@@ -7,14 +7,14 @@ ViewportConverter::ViewportConverter(int sWidth, int sHeight) {
 }
 
 Eigen::Matrix3Xf
-ViewportConverter::toNDC(const Eigen::Matrix4Xf &projectionMat) {
+ViewportConverter::toNDC(const Eigen::Matrix4Xf &projectionMat) const {
   // 上３行を取り出し,各要素を4行目で除算
   return projectionMat.topRows(3).array().rowwise() /
          projectionMat.row(3).array();
 }
 
 Eigen::Matrix3Xf
-ViewportConverter::toViewport(const Eigen::Matrix4Xf &projectionMat) {
+ViewportConverter::toViewport(const Eigen::Matrix4Xf &projectionMat) const {
   Eigen::Matrix3Xf ndcVec = toNDC(projectionMat);
 
   Eigen::Matrix3Xf viewportMat(3, ndcVec.cols());
