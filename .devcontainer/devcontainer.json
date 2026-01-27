@@ -1,0 +1,19 @@
+{
+    "name": "C++ (Terminal3D)",
+    "image": "mcr.microsoft.com/devcontainers/cpp:1-debian-12",
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "ms-vscode.cpptools",
+                "ms-vscode.cmake-tools"
+            ],
+            "settings": {
+                // CMake Toolsの設定
+                "cmake.configureOnOpen": true,
+                "cmake.buildDirectory": "${workspaceFolder}/build"
+            }
+        }
+    },
+    "postCreateCommand": "sudo apt-get update && sudo apt-get install -y ninja-build gdb libeigen3-dev && cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Debug",
+    "remoteUser": "vscode"
+}
